@@ -31,7 +31,7 @@ function ProjectCard({ project, index }: { project: SectionProject; index: numbe
       {desktop && <div className="project-tilt">
         <div className="project-browser" role="img" tabIndex={desktopGallery ? undefined : 0} data-scroll-animation={desktopScroll} aria-label={`Web ${desktopGallery ? `${desktopAnimation} gallery` : "preview"} of ${project.title}.`}>
           <span className="project-browser-bar"><i /><i /><i /><span>{project.title.toLowerCase()}</span></span>
-          <span className="project-browser-view">{desktopGallery ? <ProjectGallery key={desktopImages.join("|")} images={desktopImages} mode={desktopAnimation as "fade" | "slide"} active={galleryActive} /> : <span className="project-page"><img className="voyager-project-image" src={desktop} alt="" /></span>}</span>
+          <span className="project-browser-view">{desktopGallery ? <ProjectGallery key={desktopImages.join("|")} images={desktopImages} mode={desktopAnimation as "fade" | "slide"} active={galleryActive} fitWidth={desktopAnimation === "fade"} /> : <span className="project-page"><img className="voyager-project-image" src={desktop} alt="" /></span>}</span>
         </div>
       </div>}
       {mobile && <div className="project-phone" data-mobile-animation="scroll" data-scroll-animation={mobileScroll} tabIndex={mobileGallery ? undefined : 0} role="img" aria-label={`Mobile ${mobileGallery ? `${mobileAnimation} gallery` : "preview"} of ${project.title}.`}>

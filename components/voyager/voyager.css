@@ -305,7 +305,7 @@ sup { font: 8px var(--mono); color: var(--gold); margin-right: 5px; }
 .project-motion-ready .project-card { opacity: 0; translate: 0 42px; transition: opacity .8s cubic-bezier(.22, 1, .36, 1), translate .8s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--reveal-delay, 0ms); }
 .project-motion-ready .project-card.is-revealed { opacity: 1; translate: 0 0; }
 .project-media { position: relative; padding-bottom: 18px; }
-.has-mobile .project-tilt { width: calc(100% - 40px); }
+.has-mobile .project-tilt { width: 100%; }
 .project-phone { position: absolute; z-index: 2; right: 0; bottom: 0; width: clamp(92px, 23%, 130px); aspect-ratio: 9 / 19; overflow: hidden; border: 5px solid #30372d; border-radius: 23px; background: #101710; color: var(--paper); box-shadow: 0 16px 28px #0007; }
 .project-card.mobile-only .project-media { display: grid; place-items: center; height: clamp(300px, 31vw, 390px); }
 .project-card.mobile-only .project-phone { position: relative; right: auto; bottom: auto; width: auto; height: 100%; }

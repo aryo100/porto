@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react"
 
-export function ProjectGallery({ images, mode, active }: { images: string[]; mode: "fade" | "slide"; active: boolean }) {
+export function slideOffset(index: number, frame: number): number {
+  return (index - frame) * 100
+}
+
+export function ProjectGallery({ images, mode, active, fitWidth = false }: { images: string[]; mode: "fade" | "slide"; active: boolean; fitWidth?: boolean }) {
   const [frame, setFrame] = useState(0)
 
   useEffect(() => {
@@ -17,6 +21,7 @@ export function ProjectGallery({ images, mode, active }: { images: string[]; mod
   }, [active, images.length])
 
   return <span className={`project-gallery project-gallery-${mode}`} aria-hidden="true">
-    {images.map((src, index) => <img key={`${src}-${index}`} src={src} alt="" className={index === frame ? "is-current" : undefined} style={mode === "slide" ? { transform: `translateX(${(frame - index) * 100}%)` } : undefined} />)}
+    {images.map((src, index) => <img key={`${src}-${index}`} src={src} alt="" className={index === frame ? "is-current" : undefined}
+      style={mode === "slide" ? { transform: `translateX(${slideOffset(index, frame)}%)` } : fitWidth ? { top: 0, bottom: "auto", width: "100%", height: "auto", objectPosition: "center top" } : { width: "100%", height: "100%", objectFit: "cover" }} />)}
   </span>
 }
