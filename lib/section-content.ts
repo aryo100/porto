@@ -26,7 +26,7 @@ export type SectionContent = {
   branding?: { logoText?: string; heroName?: string; tabTitle?: string };
   socialLinks?: { github?: string; linkedin?: string; instagram?: string; twitter?: string; email?: string };
   education?: { degree?: string; institution?: string; startDate?: string; endDate?: string } | null;
-  skills?: SectionSkill[]; experiences?: SectionExperience[]; projects?: SectionProject[];
+  skills?: SectionSkill[]; skillCategoryOrder?: string[]; experiences?: SectionExperience[]; projects?: SectionProject[];
   achievements?: SectionAchievement[]; posts?: SectionPost[];
   heroEyebrow?: string; heroDescription?: string; aboutHeading?: string; aboutDescription?: string;
   journeyHeading?: string; journeyDescription?: string; toolkitHeading?: string;
@@ -35,10 +35,10 @@ export type SectionContent = {
   contactHeading?: string; contactIntro?: string; footerCredit?: string; footerTagline?: string;
 }
 
-export function imageUrl(value?: string | null): string {
+export function imageUrl(value?: string | null, variant?: 'project'): string {
   if (!value) return ""
   const upload = value.match(/^\/api\/v1\/uploads\/([0-9]{13}-[a-f0-9]{12}\.(?:png|jpg|jpeg|gif|webp|svg|avif)|seed-project-(?:porto(?:-mobile)?|control(?:-mobile)?|service)\.(?:jpg|svg)|seed-project-gallery-(?:fade|slide)-[12]\.svg)$/)
-  if (upload) return `/api/section-content/image/${encodeURIComponent(upload[1])}`
+  if (upload) return `/api/section-content/image/${encodeURIComponent(upload[1])}${variant === 'project' ? '?variant=project' : ''}`
   if (/^https:\/\//.test(value)) return value
   if (/^\/assets\/golden-record\/[a-zA-Z0-9._-]+\.(?:gif|jpg|jpeg|png|webp)$/.test(value)) return value
   if (/^\/voyager\/[a-zA-Z0-9._-]+\.svg$/.test(value)) return value

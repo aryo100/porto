@@ -9,8 +9,8 @@ function ProjectCard({ project, index }: { project: SectionProject; index: numbe
   const [galleryActive, setGalleryActive] = useState(false)
   const site = externalUrl(project.liveUrl)
   const github = externalUrl(project.githubUrl)
-  const desktopImages = [project.image, ...(project.galleryImages ?? [])].map((value) => imageUrl(value)).filter(Boolean)
-  const mobileImages = [project.mobileImage, ...(project.mobileGalleryImages ?? [])].map((value) => imageUrl(value)).filter(Boolean)
+  const desktopImages = [project.image, ...(project.galleryImages ?? [])].map((value) => imageUrl(value, 'project')).filter(Boolean)
+  const mobileImages = [project.mobileImage, ...(project.mobileGalleryImages ?? [])].map((value) => imageUrl(value, 'project')).filter(Boolean)
   const desktop = desktopImages[0] ?? ""
   const mobile = mobileImages[0] ?? ""
   const desktopAnimation = project.desktopAnimation ?? (project.scrollAnimation === true ? project.previewAnimation === "gallery" ? "fade" : "scroll" : project.scrollAnimation === false ? "off" : "auto")

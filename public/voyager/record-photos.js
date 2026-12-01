@@ -245,7 +245,7 @@ export function createRecordGallery({ viewport, mount, reveal, wake }) {
       card.body.restScale = card.state.depth;
       card.body.layer = card.front = ++frontOrder;
     }
-    if (card.personal) card.colorTap = card.gesture.pointers.size || event.shiftKey || event.altKey
+    if (card.personal && event.pointerType !== 'mouse') card.colorTap = card.gesture.pointers.size || event.shiftKey || event.altKey
       ? null : { id: event.pointerId, x: event.clientX, y: event.clientY };
     card.gesture.down(event.pointerId, pointFromEvent(event), { rotate: event.shiftKey || event.altKey });
     if (event.pointerType === 'touch' || event.pointerType === 'pen') viewport.style.touchAction = 'none';

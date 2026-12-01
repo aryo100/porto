@@ -5,6 +5,7 @@
   --gold: #c5a46b;
   --muted: #92978a;
   --line: #34392e;
+  --photo-filter: sepia(.4) saturate(.6) brightness(.78);
   --display: 'Space Grotesk', Arial, sans-serif;
   --body: 'DM Sans', Arial, sans-serif;
   --mono: 'Courier New', monospace;
@@ -78,10 +79,10 @@ sup { font: 8px var(--mono); color: var(--gold); margin-right: 5px; }
 .memory-card:focus-visible figcaption span { text-decoration: underline; text-underline-offset: 2px; }
 .memory-card[hidden] { display: none; }
 .memory-image { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; border-radius: 2px; pointer-events: none; }
-.memory-image img, .memory-image canvas { display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); pointer-events: none; }
-.memory-card.is-personal canvas { object-fit: cover; object-position: center top; transition: filter .22s ease; }
-.memory-card.is-personal.is-color canvas { filter: grayscale(0); }
-@media (hover: hover) { .memory-card.is-personal:hover canvas { filter: grayscale(0); } }
+.memory-image img, .memory-image canvas { display: block; width: 100%; height: 100%; object-fit: contain; filter: var(--photo-filter); transition: filter .35s ease; pointer-events: none; }
+.memory-card.is-personal canvas { object-fit: cover; object-position: center top; }
+.memory-card.is-personal.is-color canvas { filter: none; }
+@media (hover: hover) { .memory-card.is-personal:hover .memory-image canvas { filter: none; } }
 .memory-credit { position: absolute; left: 2px; top: 8px; writing-mode: vertical-rl; transform: rotate(180deg); font: 5px Georgia, serif; color: #e5dfd0; letter-spacing: .3px; }
 .memory-card figcaption { position: absolute; bottom: 7px; left: 9px; right: 9px; display: flex; gap: 8px; align-items: center; color: #394033; font: 6px var(--mono); letter-spacing: .3px; }
 .memory-card figcaption b { color: #8c713f; font-weight: 400; }
@@ -128,7 +129,7 @@ sup { font: 8px var(--mono); color: var(--gold); margin-right: 5px; }
 .chapter-record .chapter-copy { width: 38%; transform: translateX(2vw); }
 .chapter-record h2 { font-size: clamp(50px, 5.4vw, 84px); }
 .chapter-record .chapter-description { margin-bottom: 26px; }
-.chapter-record .about-description { max-width: 47ch; margin-bottom: 13px; }
+.chapter-record .about-description { max-width: 77ch; margin-bottom: 13px; }
 .record-data { display: flex; gap: 27px; font: 7px/1.7 var(--mono); color: var(--muted); }
 .record-data b { display: block; color: var(--gold); font-size: 9px; font-weight: 400; letter-spacing: 1px; }
 .floating-annotation { position: absolute; left: 8%; bottom: 20%; font: 8px var(--mono); letter-spacing: 1px; color: var(--muted); }
@@ -640,17 +641,21 @@ dialog::backdrop { background: #060b08c9; backdrop-filter: blur(12px); }
 .project-page>.voyager-project-image { display:block; width:100%; height:auto; min-height:var(--preview-window-height,220px); aspect-ratio:auto; object-fit:cover; }
 .project-gallery { position:absolute; inset:0; display:block; overflow:hidden; }
 .project-gallery>img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
-.project-gallery-fade>img { opacity:0; transition:opacity .8s ease-in-out; }
+.project-browser-view img, .phone-screen img { filter:var(--photo-filter); transition:filter .35s ease; }
+.project-gallery-fade>img { opacity:0; transition:opacity .8s ease-in-out, filter .35s ease; }
 .project-gallery-fade>img.is-current { opacity:1; }
-.project-gallery-slide>img { transition:transform .7s cubic-bezier(.65,0,.35,1); }
+.project-gallery-slide>img { transition:transform .7s cubic-bezier(.65,0,.35,1), filter .35s ease; }
 @media (prefers-reduced-motion: reduce) { .project-gallery>img { transition:none!important; } }
 .project-phone .phone-scroll-track img { display:block; width:100%; height:auto; }
 .project-browser.is-cover .project-page,.project-phone.is-cover .phone-scroll-track { height:100%; transition:none; }
 .project-browser.is-cover .project-page>.voyager-project-image,.project-phone.is-cover .phone-scroll-track img { width:100%; height:100%; min-height:0; object-fit:cover; object-position:center top; }
 .journal-dialog:not([open]) { display:none; }
 .journal-dialog::backdrop { background:rgba(3,9,6,.9); }
-.achievement-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:sepia(.4) saturate(.6) brightness(.78); }
-.achievement-logo { display:block; width:min(54%,190px); max-height:72%; object-fit:contain; filter:brightness(0) saturate(100%) invert(77%) sepia(30%) saturate(490%) hue-rotate(2deg) brightness(92%) contrast(88%); }
+.project-card:hover .project-browser-view img, .project-card:hover .phone-screen img, .project-card:focus-within .project-browser-view img, .project-card:focus-within .phone-screen img { filter:none; }
+.achievement-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:var(--photo-filter); transition:filter .35s ease; }
+.achievement-card:hover .achievement-image, .achievement-card:focus-within .achievement-image { filter:none; }
+.achievement-logo { display:block; width:min(54%,190px); max-height:72%; object-fit:contain; filter:brightness(0) saturate(100%) invert(77%) sepia(30%) saturate(490%) hue-rotate(2deg) brightness(92%) contrast(88%); transition:filter .35s ease; }
+.achievement-card:hover .achievement-logo, .achievement-card:focus-within .achievement-logo { filter:none; }
 body [hidden] { display:none!important; }
 .achievements {
   height: calc(145svh + var(--achievement-steps, 0svh));

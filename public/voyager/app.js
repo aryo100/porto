@@ -596,9 +596,14 @@ function createToolkitMotion() {
   const labels = entries.map(entry => entry.label);
   section.querySelector('[data-toolkit-count]').textContent = `${labels.length} technologies`;
   section.querySelector('[data-toolkit-disciplines]').textContent = `· ${categories.length} disciplines`;
-  const midpoint = Math.ceil(labels.length / 2);
+  const marqueeEntries = [...entries];
+  for (let i = marqueeEntries.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [marqueeEntries[i], marqueeEntries[j]] = [marqueeEntries[j], marqueeEntries[i]];
+  }
+  const midpoint = Math.ceil(marqueeEntries.length / 2);
   const marquees = [...section.querySelectorAll('[data-toolkit-marquee]')].map((track, index) => {
-    const words = index === 0 ? entries.slice(0, midpoint) : entries.slice(midpoint);
+    const words = index === 0 ? marqueeEntries.slice(0, midpoint) : marqueeEntries.slice(midpoint);
     for (let repeat = 0; repeat < 2; repeat++) {
       const group = document.createElement('div');
       group.className = 'toolkit-marquee-group';
@@ -612,7 +617,7 @@ function createToolkitMotion() {
         if (index === 0) {
           const number = document.createElement('span');
           number.className = 'toolkit-wire-index';
-          number.textContent = String(entries.indexOf(word) + 1).padStart(2, '0');
+          number.textContent = String(marqueeEntries.indexOf(word) + 1).padStart(2, '0');
           item.append(number);
         }
         const name = document.createElement('span');

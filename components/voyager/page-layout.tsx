@@ -17,6 +17,15 @@ export function VoyagerPageLayout({ content }: { content: SectionContent }): Rea
     const category = skill.category || "Other"
     groups.set(category, [...(groups.get(category) || []), skill.name])
   }
+  const categoryPositions = new Map((content.skillCategoryOrder || []).map((category, index) => [category, index]))
+  const skillGroups = [...groups.entries()].sort(([first], [second]) => {
+    const firstPosition = categoryPositions.get(first)
+    const secondPosition = categoryPositions.get(second)
+    if (firstPosition === undefined && secondPosition === undefined) return 0
+    if (firstPosition === undefined) return 1
+    if (secondPosition === undefined) return -1
+    return firstPosition - secondPosition
+  })
   return (
     <>
     <div className="site-preloader" id="site-loader" role="status" aria-live="polite">
@@ -336,9 +345,8 @@ export function VoyagerPageLayout({ content }: { content: SectionContent }): Rea
             </div>
           </div>
           <div className="toolkit-skills">
-            <p className="toolkit-skills-label">Skills by category</p>
             <div className="toolkit-categories">
-              {[...groups.entries()].map(([category, names]) => <div key={category}><h3>{category}</h3><ul>{names.map((name) => <li key={name}>{name}</li>)}</ul></div>)}
+              {skillGroups.map(([category, names]) => <div key={category}><h3>{category}</h3><ul>{names.map((name) => <li key={name}>{name}</li>)}</ul></div>)}
             </div>
           </div>
         </div>
