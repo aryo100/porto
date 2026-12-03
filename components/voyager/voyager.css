@@ -655,7 +655,6 @@ dialog::backdrop { background: #060b08c9; backdrop-filter: blur(12px); }
 .achievement-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:var(--photo-filter); transition:filter .35s ease; }
 .achievement-card:hover .achievement-image, .achievement-card:focus-within .achievement-image { filter:none; }
 .achievement-logo { display:block; width:min(54%,190px); max-height:72%; object-fit:contain; filter:brightness(0) saturate(100%) invert(77%) sepia(30%) saturate(490%) hue-rotate(2deg) brightness(92%) contrast(88%); transition:filter .35s ease; }
-.achievement-card:hover .achievement-logo, .achievement-card:focus-within .achievement-logo { filter:none; }
 body [hidden] { display:none!important; }
 .achievements {
   height: calc(145svh + var(--achievement-steps, 0svh));
