@@ -12,6 +12,6 @@ export function SocialLinks({ content, className = "contact-links" }: { content:
   return <nav className={className} aria-label="Social platforms and résumé download">
     {social.filter(([, url]) => url && /^https:\/\//.test(url)).map(([label, url]) =>
       <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
-    {content.profile?.cv && <a href="/api/section-content/cv" download={content.profile.cv.name || "CV.pdf"}>Download résumé ↓</a>}
+    {content.profile?.cv && <a href="/api/section-content/cv?v=2" download={content.profile.cv.name || "CV.pdf"}>Download résumé ↓</a>}
   </nav>
 }
